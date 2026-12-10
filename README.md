@@ -2,6 +2,7 @@
 Privé dashboard van Len. Sportpagina's zijn versleuteld met een pincode.
 
 ## Voor andere projecten (bv. League)
+- **League:** `league.html` staat sinds 10 dec in de app-huisstijl (met tabbalk), op verzoek van Len. Werk bij voorkeur alleen `league.json` bij; de pagina leest die zelf. Pas je `league.html` toch aan, houd dan de huisstijl en de tabbalk.
 - **Eigen pagina toevoegen:** zet je eigen bestanden in de root (bv. `league.html`, `league.json`) en voeg één item toe aan `secties.json`:
   `{"id":"league","titel":"League of Legends","kort":"League","href":"league.html","icoon":"game","sub":"...","eigenaar":"league"}`
   Iconen: home, kracht, lopen, weegschaal, game, punt. Het item verschijnt dan vanzelf in de tabbalk en als tegel op de startpagina.
