@@ -1,98 +1,136 @@
-<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>League</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#ffffff"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="FIT"><meta name="robots" content="noindex,nofollow"><script>if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js")</script><style>/* FIT app: één huisstijl over alle pagina's heen. Licht thema, witte kaarten op lichtgrijs,
-   inkt #16181c, één accent (baksteenrood #c8452c). Wordt na de eigen stijl van elke pagina geladen. */
-:root{color-scheme:light!important;--app-bg:#f1f1f3;--app-card:#fff;--app-ink:#16181c;--app-mut:#555b63;--app-line:#e2e3e6;--app-acc:#c8452c;--app-acc-d:#a8361f;
- --bg:#fff;--ink:#16181c;--mut:#555b63;--line:#e2e3e6;--panel:#f4f4f6;--red:#b93d25;--blue:#1d4e89;--lime:#4a7012;--rest:#e4e5e8;--walk:#c9d3df}
-html{background:var(--app-bg)}
-body{background:var(--app-bg)!important;color:var(--app-ink);padding-bottom:84px;-webkit-tap-highlight-color:transparent}
-@media(min-width:900px){body{padding-bottom:24px}}
+<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>League</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2f2f6"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0c0e"><meta name="color-scheme" content="light dark"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="FIT"><meta name="robots" content="noindex,nofollow"><script>if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js")</script><style>/* FIT app designsysteem v2 (10 dec 2026)
+   Gebaseerd op Apple HIG + Material 3 principes: 8pt-grid, typeschaal, 44px tikdoelen, licht + donker volgens systeem,
+   gegroepeerde achtergrond met kaarten, één accent, monochrome tabbalk met gevuld actief icoon, safe areas.
+   Wordt na de eigen stijl van elke pagina geladen en overschrijft die. */
+:root{color-scheme:light dark;
+ --app-bg:light-dark(#f2f2f6,#0b0c0e);--app-card:light-dark(#ffffff,#18191c);--app-card2:light-dark(#f4f4f7,#222327);
+ --app-ink:light-dark(#121316,#f2f2f4);--app-mut:light-dark(#5a5f68,#a5a9b1);--app-line:light-dark(#e3e4e8,#2c2d32);
+ --app-acc:light-dark(#c8452c,#f0694d);--app-acc-ink:light-dark(#b13a22,#ff8a70);--app-on-acc:#fff;
+ --app-good:light-dark(#335a08,#9fd45a);--app-warn:light-dark(#8a5a00,#f2b84b);--app-bad:light-dark(#b13a22,#ff8a70);
+ --app-navy:light-dark(#14304f,#13263d);
+ --r-l:20px;--r-m:14px;--r-s:10px;--sp1:4px;--sp2:8px;--sp3:12px;--sp4:16px;--sp5:24px;--sp6:32px;
+ --sh:0 1px 2px rgba(16,24,40,.05),0 1px 3px rgba(16,24,40,.06);--ease:cubic-bezier(.2,.8,.2,1);
+ --bg:var(--app-card);--ink:var(--app-ink);--mut:var(--app-mut);--line:var(--app-line);--panel:var(--app-card2);
+ --red:var(--app-acc-ink);--blue:light-dark(#1d4e89,#7fb0ea);--lime:var(--app-good);--rest:light-dark(#e4e5e8,#2e3035);--walk:light-dark(#c9d3df,#3a4656)}
+html{background:var(--app-bg);-webkit-text-size-adjust:100%;overscroll-behavior-y:none}
+body{background:var(--app-bg)!important;color:var(--app-ink);padding-bottom:calc(76px + env(safe-area-inset-bottom))!important;
+ -webkit-tap-highlight-color:transparent;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;
+ padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+@media(min-width:900px){body{padding-bottom:var(--sp5)!important}}
+:focus-visible{outline:3px solid var(--app-acc);outline-offset:2px;border-radius:6px}
 
-/* Kop van elke pagina: wit, strak, grote cijfers */
-.band.top{background:var(--app-card)!important;color:var(--app-ink)!important;border-bottom:1px solid var(--app-line);padding-top:20px!important}
-.band.top p,.top p{color:var(--app-mut)!important;opacity:1!important}
-.band.top h1{font-size:clamp(34px,5vw,48px)}
-.kpi{background:var(--app-bg)!important;border-radius:14px!important;padding:14px 16px!important}
-.kpi b{color:var(--app-ink)!important}
+@keyframes fitIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+body>section,body>main,body>.band{animation:fitIn .28s var(--ease) both}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Paginakop (large title) */
+.band.top{background:var(--app-bg)!important;color:var(--app-ink)!important;border:0!important;padding:var(--sp4) max(4vw,16px) var(--sp2)!important;max-width:1240px;margin:0 auto}
+.band.top h1,body>main .hi h1{font:800 clamp(32px,5vw,44px)/1.05 "Barlow Condensed",Barlow,sans-serif!important;letter-spacing:-.01em;color:var(--app-ink)!important}
+.band.top p,.top p{color:var(--app-mut)!important;opacity:1!important;font-size:16px}
+.kpis{gap:var(--sp3)!important;margin-top:var(--sp4)!important}
+.kpi{background:var(--app-card)!important;border-radius:var(--r-m)!important;padding:var(--sp4)!important;box-shadow:var(--sh);border:1px solid var(--app-line)}
+.kpi b{color:var(--app-ink)!important;font-weight:800!important}
 .kpi span{color:var(--app-mut)!important}
-.kpi.warn b{color:var(--app-acc-d)!important}.kpi.ok b{color:#3d6b0c!important}
-.meter{background:#dcdde1!important}.meter i{background:var(--app-acc)!important}
+.kpi.warn b{color:var(--app-bad)!important}.kpi.ok b{color:var(--app-good)!important}
+.meter{background:var(--app-card2)!important;height:6px!important;border-radius:3px!important}.meter i{background:var(--app-acc)!important;border-radius:3px}
 
-/* Secties worden kaarten */
-section.band:not(.top){max-width:1240px;margin:14px auto!important;border-radius:18px;background:var(--app-card)!important;
- box-shadow:0 1px 2px rgba(16,24,40,.06);border:1px solid var(--app-line)}
-@media(max-width:1272px){section.band:not(.top){margin:12px 12px!important}}
+/* Secties als kaarten op gegroepeerde achtergrond */
+section.band:not(.top){max-width:1240px;margin:var(--sp3) auto!important;border-radius:var(--r-l);background:var(--app-card)!important;
+ box-shadow:var(--sh);border:1px solid var(--app-line);padding:var(--sp5) clamp(16px,3vw,32px)!important}
+@media(max-width:1272px){section.band:not(.top){margin:var(--sp3)!important}}
 section.band:not(.top) .wrap{max-width:none}
-/* Accentkaart (doel / Stevensloop) houdt rood met witte tekst */
-section.band[style*="c8452c"]{background:var(--app-acc)!important;color:#fff!important;border:0}
+section.band h2{font-weight:800}
+section.band[style*="c8452c"]{background:linear-gradient(135deg,#c8452c,#a2341d)!important;color:#fff!important;border:0}
 section.band[style*="c8452c"] *{color:#fff!important}
-/* Donkere kaarten met eigen grafieken (sessie-strip, loopopbouw) blijven donker */
-section.band.sess,section.band.track{background:#14304f!important;color:#fff!important;border:0}
+section.band.sess,section.band.track{background:var(--app-navy)!important;color:#fff!important;border:0}
 section.band.sess p,section.band.track p,section.band.track .lead,section.band.sess .sub{color:#d9e4f2!important}
-.band.track .rung .t,.band.track .rung .lab,.band.track .keys{color:#cfdcef!important}
+.band.track .rung .t,.band.track .rung .lab,.band.sess .keys,.band.track .keys{color:#d9e4f2!important}
+.band.sess svg text,.band.track svg text{fill:#d9e4f2!important;stroke:none!important}
 
-/* Kaarten binnen secties */
-.card,.adv{background:var(--panel)!important;border-radius:14px!important}
+
+.card,.adv{background:var(--app-card2)!important;border-radius:var(--r-m)!important}
 .lead{color:var(--app-mut)!important}
-th{color:var(--app-mut)!important;border-bottom-color:var(--app-line)!important}
-td.nx{color:var(--red)!important}
-.done{color:#3d6b0c!important}
-.run td:first-child{color:#3d6b0c!important}
-.legend,.keys{color:var(--app-mut)}
-nav.scroll{background:var(--app-card)!important;border-bottom:1px solid var(--app-line)!important}
-nav.scroll a{background:var(--app-bg)!important;color:var(--app-ink)!important}
-nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--app-ink)!important;color:#fff!important}
-@media(min-width:900px){nav.scroll{top:56px!important}}
-
-/* Weekschema: genoeg contrast voor witte tekst */
-.s-kracht{background:#b93d25!important}.s-pees{background:#1d4e89!important}.s-cardio{background:#4a7012!important}
-.s-rust{background:#e4e5e8!important;color:var(--app-ink)!important}
-.s-leeg{color:var(--app-mut)!important;border-color:#c9cbd0!important}
-.slot small{opacity:1!important}
+th{color:var(--app-mut)!important;border-bottom:1px solid var(--app-line)!important;text-transform:uppercase;letter-spacing:.05em;font-size:12px!important}
+td{border-bottom-color:var(--app-line)!important}
+td.nx{color:var(--app-acc-ink)!important}
+.done,.run td:first-child{color:var(--app-good)!important}
+.legend,.keys,footer{color:var(--app-mut)!important}
 svg text{fill:var(--app-mut)}
-footer{color:var(--app-mut)!important}
 a{color:var(--blue)}
 
-/* App-balk boven (pc) en tabbalk onder (mobiel) */
-.appbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:6px;height:56px;padding:0 max(3vw,12px);
- background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--app-line);font:600 15px Barlow,system-ui,sans-serif}
-.appbar .logo{font:800 22px/1 "Barlow Condensed",Barlow,sans-serif;letter-spacing:.02em;color:var(--app-acc);text-decoration:none;margin-right:auto}
-.appbar .tab{display:none}
-.tab{color:var(--app-mut);text-decoration:none;border-radius:10px;padding:8px 12px}
-.tab[aria-current=page]{color:var(--app-acc);font-weight:700}
-.tab:hover{color:var(--app-ink)}
-.lock{border:0;background:var(--app-bg);color:var(--app-ink);font:600 14px Barlow,system-ui,sans-serif;padding:8px 12px;border-radius:999px;cursor:pointer}
-.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;justify-content:space-around;background:#fff;border-top:1px solid var(--app-line);
- padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
-.tabbar .tab{display:flex;flex-direction:column;align-items:center;gap:2px;font:600 12px Barlow,system-ui,sans-serif;padding:4px 6px;min-width:56px}
-.tabbar svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-@media(min-width:900px){.appbar .tab{display:inline-block}.tabbar{display:none}}
-/* Contrastfixes */
-.tab[aria-current=page]{color:#b13a22}
-.band.sess .keys,.band.track .keys{color:#d9e4f2!important}
+/* In-pagina chips als segmented control */
+nav.scroll{background:var(--app-bg)!important;border:0!important;padding:var(--sp2) max(4vw,16px)!important;max-width:1240px;margin:0 auto;scrollbar-width:none}
+nav.scroll::-webkit-scrollbar{display:none}
+nav.scroll a{background:var(--app-card)!important;color:var(--app-ink)!important;border:1px solid var(--app-line);min-height:40px;display:inline-flex;align-items:center;transition:background .15s,color .15s}
+nav.scroll a:hover,nav.scroll a:focus-visible,nav.scroll a:active{background:var(--app-ink)!important;color:var(--app-bg)!important}
+@media(min-width:900px){nav.scroll{top:60px!important;position:sticky}}
+
+/* Weekschema */
+.s-kracht{background:#b93d25!important}.s-pees{background:#1d4e89!important}.s-cardio{background:#4a7012!important}
+.slot{border-radius:var(--r-s)!important}
+.s-rust{background:var(--rest)!important;color:var(--app-ink)!important}
+.s-leeg{color:var(--app-mut)!important;border-color:var(--app-line)!important}
+.slot small{opacity:1!important}
 .pain div:nth-child(1){background:#4a7012!important}.pain div:nth-child(2){background:#8a5a00!important}.pain div:nth-child(3){background:#b13a22!important}
-.band.sess svg text,.band.track svg text{fill:#cfdcef!important;stroke:none!important}
-</style></head><body><header class="appbar"><a class="logo" href="index.html">FIT</a><span id="fit-tabs-top"></span>
-<button class="lock" onclick="localStorage.removeItem('fitkey');sessionStorage.removeItem('fitkey');location.href='index.html'">Vergrendel</button></header>
+
+/* App-balk boven */
+.appbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:var(--sp1);min-height:52px;
+ padding:env(safe-area-inset-top) max(3vw,12px) 0;background:color-mix(in srgb,var(--app-bg) 82%,transparent);
+ -webkit-backdrop-filter:saturate(180%) blur(16px);backdrop-filter:saturate(180%) blur(16px);
+ border-bottom:1px solid transparent;transition:border-color .2s;font:600 15px Barlow,system-ui,sans-serif}
+.appbar.sc{border-bottom-color:var(--app-line)}
+.appbar .logo{display:flex;align-items:center;gap:8px;font:800 22px/1 "Barlow Condensed",Barlow,sans-serif;letter-spacing:.03em;color:var(--app-ink);text-decoration:none;min-height:44px}
+.appbar .logo img{width:28px;height:28px;border-radius:8px}
+.appbar .ttl{position:absolute;left:50%;transform:translateX(-50%);font:700 17px Barlow,system-ui,sans-serif;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
+.appbar.sc .ttl{opacity:1}
+@media(min-width:900px){.appbar .ttl{display:none}}
+.appbar .sp{flex:1}
+.appbar .tab{display:none}
+.tab{color:var(--app-mut);text-decoration:none;border-radius:var(--r-s);padding:10px 14px;min-height:44px;align-items:center;transition:color .15s,background .15s}
+.tab[aria-current=page]{color:var(--app-acc-ink)}
+.appbar .tab[aria-current=page]{background:var(--app-card)}
+.tab:hover{color:var(--app-ink)}
+.lock{display:grid;place-items:center;width:44px;height:44px;border:0;background:transparent;color:var(--app-mut);border-radius:50%;cursor:pointer}
+.lock:hover{color:var(--app-ink);background:var(--app-card)}
+.lock svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* Tabbalk onder (mobiel) */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;
+ background:color-mix(in srgb,var(--app-card) 88%,transparent);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);
+ border-top:1px solid var(--app-line);padding:6px max(6px,env(safe-area-inset-left)) calc(6px + env(safe-area-inset-bottom))}
+.tabbar .tab{display:flex;flex-direction:column;justify-content:center;gap:3px;font:600 11px/1.1 Barlow,system-ui,sans-serif;letter-spacing:.01em;padding:4px 2px;min-height:50px;user-select:none;-webkit-user-select:none}
+.tabbar .tab:active svg{transform:scale(.88)}
+.tab svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s var(--ease)}
+.tab[aria-current=page] svg{fill:currentColor;fill-opacity:.16;stroke-width:2.1}
+@media(min-width:900px){.appbar .tab{display:inline-flex}.tabbar{display:none}.appbar .sp{display:none}.appbar .logo{margin-right:auto}}
+
+a.t,.links a{transition:transform .15s var(--ease),border-color .15s}
+a.t:active,.links a:active{transform:scale(.98)}
+</style></head><body><header class="appbar" id="fit-bar"><a class="logo" href="index.html" aria-label="FIT, naar start"><img src="icon-192.png" alt="">FIT</a><span class="ttl" id="fit-ttl"></span><span class="sp"></span><span id="fit-tabs-top" style="display:contents"></span>
+<button class="lock" title="Vergrendel" aria-label="Vergrendel" onclick="localStorage.removeItem('fitkey');sessionStorage.removeItem('fitkey');location.href='index.html'"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></svg></button></header>
 <nav class="tabbar" id="fit-tabs" aria-label="Secties"></nav>
-<script>(()=>{const ICO=window.FIT_ICO={"home": "<path d=\"M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z\"/>", "kracht": "<path d=\"M6 7v10M18 7v10M3 9v6M21 9v6M6 12h12\"/>", "lopen": "<circle cx=\"14\" cy=\"4.5\" r=\"2\"/><path d=\"M8 21l3-6 3 2v5M6 12l3-4 4 1 3 4 3 1M11 15l-1-5\"/>", "weegschaal": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"3\"/><path d=\"M8 9a4 4 0 0 1 8 0zM12 9l1.5-2\"/>", "game": "<rect x=\"2\" y=\"7\" width=\"20\" height=\"11\" rx=\"5\"/><path d=\"M7 11v3M5.5 12.5h3M15.5 12h.01M18 14h.01\"/>", "punt": "<circle cx=\"12\" cy=\"12\" r=\"8\"/>"};const DEF=window.FIT_SECTIES=[{"id": "home", "titel": "Home", "href": "index.html", "icoon": "home", "eigenaar": "sport"}, {"id": "training", "titel": "Trainingsplan", "kort": "Training", "href": "trainingsplan.html", "icoon": "kracht", "sub": "Weekritme, Kracht A en B, progressie", "eigenaar": "sport"}, {"id": "lopen", "titel": "Loopdagboek", "kort": "Lopen", "href": "loopdagboek.html", "icoon": "lopen", "sub": "Elke run en de ladder naar 5 km", "eigenaar": "sport"}, {"id": "gewicht", "titel": "Gewicht en ochtend", "kort": "Gewicht", "href": "gewicht.html", "icoon": "weegschaal", "sub": "Weging tegen de doellijn, achillespijn", "eigenaar": "sport"}, {"id": "league", "titel": "League of Legends", "kort": "League", "href": "league.html", "icoon": "game", "sub": "Rank en doelen", "eigenaar": "league"}];
+<script>(()=>{const ICO=window.FIT_ICO={"home": "<path d=\"M3.5 10.5 12 3.8l8.5 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-4.5v-6h-5v6H5A1.5 1.5 0 0 1 3.5 19z\"/>", "kracht": "<path d=\"M8 12h8M3.5 9.5v5M20.5 9.5v5\"/><rect x=\"5\" y=\"6.5\" width=\"3\" height=\"11\" rx=\"1\"/><rect x=\"16\" y=\"6.5\" width=\"3\" height=\"11\" rx=\"1\"/>", "lopen": "<circle cx=\"14.5\" cy=\"4.5\" r=\"2\"/><path d=\"M7 21.5l3.2-5.6 3.3 2.4v3.2M5 11.8l3.6-3.6 4.1.6 2.6 3.6 3.7 1M10.2 15.9 11.6 9\"/>", "weegschaal": "<rect x=\"3.5\" y=\"3.5\" width=\"17\" height=\"17\" rx=\"4\"/><path d=\"M8 10a4 4 0 0 1 8 0z\"/><path d=\"M12 10l1.6-2.2\"/>", "game": "<path d=\"M7 7.5h10a4.5 4.5 0 0 1 4.4 5.4l-.8 4A2.5 2.5 0 0 1 16.4 18l-2-2h-4.8l-2 2a2.5 2.5 0 0 1-4.2-1.1l-.8-4A4.5 4.5 0 0 1 7 7.5z\"/><path d=\"M8 10.5v3M6.5 12h3M15.5 11h.01M17.5 13h.01\"/>", "punt": "<circle cx=\"12\" cy=\"12\" r=\"8\"/>"};const DEF=window.FIT_SECTIES=[{"id": "home", "titel": "Home", "href": "index.html", "icoon": "home", "eigenaar": "sport"}, {"id": "training", "titel": "Trainingsplan", "kort": "Training", "href": "trainingsplan.html", "icoon": "kracht", "sub": "Weekritme, Kracht A en B, progressie", "eigenaar": "sport"}, {"id": "lopen", "titel": "Loopdagboek", "kort": "Lopen", "href": "loopdagboek.html", "icoon": "lopen", "sub": "Elke run en de ladder naar 5 km", "eigenaar": "sport"}, {"id": "gewicht", "titel": "Gewicht en ochtend", "kort": "Gewicht", "href": "gewicht.html", "icoon": "weegschaal", "sub": "Weging tegen de doellijn, achillespijn", "eigenaar": "sport"}, {"id": "league", "titel": "League of Legends", "kort": "League", "href": "league.html", "icoon": "game", "sub": "Rank en doelen", "eigenaar": "league"}];
 const e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const cur=(location.pathname.split('/').pop()||'index.html');
-const draw=L=>{const h=L.map(s=>`<a class="tab" href="${e(s.href)}"${s.href===cur?' aria-current="page"':''}><svg viewBox="0 0 24 24">${ICO[s.icoon]||ICO.punt}</svg>${e(s.kort||s.titel)}</a>`).join('');
+const draw=L=>{if(!Array.isArray(L))return;const h=L.map(s=>`<a class="tab" href="${e(s.href)}"${s.href===cur?' aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${ICO[s.icoon]||ICO.punt}</svg>${e(s.kort||s.titel)}</a>`).join('');
  document.getElementById('fit-tabs').innerHTML=h;document.getElementById('fit-tabs-top').innerHTML=h.replace(/<svg.*?<\/svg>/g,'');};
-draw(DEF);fetch('secties.json',{cache:'no-store'}).then(r=>r.json()).then(draw).catch(()=>{});})();</script><style>
+draw(DEF);fetch('secties.json',{cache:'no-store'}).then(r=>r.json()).then(draw).catch(()=>{});
+const bar=document.getElementById('fit-bar');document.getElementById('fit-ttl').textContent=(document.title||'').replace(/ Len$/,'');
+const sc=()=>bar.classList.toggle('sc',scrollY>48);addEventListener('scroll',sc,{passive:true});sc();})();</script><style>
 *{box-sizing:border-box;min-width:0}body{margin:0;font:16px/1.5 Barlow,system-ui,sans-serif}
 h1,h2{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05;margin:0}
-main{max-width:980px;margin:0 auto;padding:18px 12px 24px;display:grid;gap:12px}
-.hi h1{font-size:34px}.hi p{margin:2px 0 0;color:var(--app-mut)}
-.c{background:#fff;border:1px solid var(--app-line);border-radius:18px;padding:18px;box-shadow:0 1px 2px rgba(16,24,40,.06)}
-.lab{font:600 13px Barlow,sans-serif;text-transform:uppercase;letter-spacing:.07em;color:var(--app-mut)}
-.big{font:800 52px/1 "Barlow Condensed",sans-serif}.big small{font-size:24px;margin-left:6px;color:var(--app-mut)}
+main{max-width:1040px;margin:0 auto;padding:8px 12px 24px;display:grid;gap:12px}
+.hi{padding:4px 4px 8px}.hi h1{font-size:clamp(32px,5vw,44px)}.hi p{margin:2px 0 0;color:var(--app-mut)}
+.c{background:var(--app-card);border:1px solid var(--app-line);border-radius:var(--r-l);padding:16px;box-shadow:var(--sh)}
+.lab{font:700 12px Barlow,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--app-mut)}
+.big{font:800 56px/.95 "Barlow Condensed",sans-serif}.big small{font-size:24px;margin-left:6px;color:var(--app-mut)}
 .mid{font:800 34px/1.05 "Barlow Condensed",sans-serif}.sub{color:var(--app-mut);font-size:14px;margin-top:4px}
 .stats{display:flex;gap:24px;margin-top:12px;flex-wrap:wrap}.stats b{display:block;font:700 22px/1.1 "Barlow Condensed",sans-serif}.stats span{font-size:13px;color:var(--app-mut)}
-.bar{height:8px;border-radius:4px;background:#e4e5e8;margin-top:12px;overflow:hidden}.bar i{display:block;height:100%;background:var(--app-acc)}
+.bar{height:6px;border-radius:3px;background:var(--app-card2);margin-top:12px;overflow:hidden}.bar i{display:block;height:100%;background:var(--app-acc)}
 .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media(max-width:640px){.row{grid-template-columns:1fr}}
-.ok{color:#3d6b0c}.acc{color:#b13a22}
+.ok{color:var(--app-good)}.acc{color:var(--app-bad)}
 .links{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
-.links a{display:block;text-align:center;padding:14px;border-radius:999px;background:var(--app-acc);color:#fff;font-weight:700;text-decoration:none}
+.links a{display:block;text-align:center;padding:14px;min-height:48px;border-radius:999px;background:#c8452c;color:#fff!important;font-weight:700;text-decoration:none}
 .links a:hover,.links a:focus-visible{background:#a8361f;outline:none}
 </style>
 <main><div class="hi"><h1>League of Legends</h1><p id="d">Laden…</p></div><div id="c"></div></main>
