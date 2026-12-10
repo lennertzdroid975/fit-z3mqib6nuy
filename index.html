@@ -15,7 +15,13 @@ if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
 const b=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),hx=a=>[...new Uint8Array(a)].map(x=>x.toString(16).padStart(2,'0')).join('');
 async function open_(raw){const k=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
  const t=await crypto.subtle.decrypt({name:'AES-GCM',iv:b(D.n)},k,b(D.c));const h=new TextDecoder().decode(t);
- document.open();document.write(h);document.close();}
+ document.open();document.write(h);document.close();
+ /* LEAGUE-KNOP (onderhouden door Len's League-project; laten staan bij rebuild) */
+ try{const a=document.createElement('a');a.href='league.html';a.id='league-knop';
+ a.style.cssText='position:fixed;right:16px;bottom:16px;z-index:9999;background:#c8452c;color:#fff;font:600 15px system-ui,sans-serif;padding:10px 16px;border-radius:999px;text-decoration:none;box-shadow:0 2px 8px #0006';
+ a.textContent='League';document.body.appendChild(a);
+ fetch('league.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{a.textContent='League · '+j.rank+' '+j.lp+' LP'}).catch(()=>{});}catch(e){}
+}
 async function derive(pin){const m=await crypto.subtle.importKey('raw',new TextEncoder().encode(pin),'PBKDF2',false,['deriveBits']);
  return new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:b(SALT),iterations:IT},m,256));}
 async function chk(raw){return hx(await crypto.subtle.digest('SHA-256',raw)).slice(0,16)===CHK}

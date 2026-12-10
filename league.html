@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>League</title><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#22262c">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png">
+<style>html,body{margin:0;background:#22262c;color:#fff;font:16px/1.4 system-ui,sans-serif}
+main{max-width:520px;margin:0 auto;padding:20px}a{color:#fff}
+.top{display:flex;justify-content:space-between;align-items:center}.top a{color:#cfd3d8;text-decoration:none}
+h1{font-size:28px;margin:8px 0 16px}.k{background:#2d3239;border-radius:16px;padding:16px;margin-bottom:12px}
+.l{color:#cfd3d8;font-size:13px;text-transform:uppercase;letter-spacing:.06em}.v{font-size:24px;font-weight:700}
+.s{color:#cfd3d8;font-size:14px}.btn{display:block;text-align:center;padding:12px;border-radius:999px;background:#c8452c;color:#fff;font-weight:600;text-decoration:none;margin-top:10px}</style></head>
+<body><main><div class="top"><a href="index.html">&larr; FIT</a><span class="s" id="d"></span></div>
+<h1>League of Legends</h1><div id="c">Laden…</div></main>
+<script>
+// Data staat in league.json en wordt bijgewerkt door Len's League-project.
+fetch('league.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{
+ const e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ document.getElementById('d').textContent='bijgewerkt '+j.bijgewerkt;
+ document.getElementById('c').innerHTML=
+ `<div class="k"><div class="l">Rank</div><div class="v">${e(j.rank)} · ${e(j.lp)} LP</div><div class="s">${e(j.seizoen)} · ${e(j.rol)} · main ${e(j.main)}</div></div>
+  <div class="k"><div class="l">Doel</div><div class="v">${e(j.doel)}</div><div class="s">Tussenstap: ${e(j.tussenstap)}</div></div>
+  <div class="k"><div class="l">Focus</div><div class="v">${e(j.focus)}</div></div>`+
+ j.links.map(x=>`<a class="btn" href="${e(x.url)}" target="_blank" rel="noopener">${e(x.naam)}</a>`).join('');
+}).catch(()=>{document.getElementById('c').textContent='Kon League-gegevens niet laden.'});
+</script></body></html>
