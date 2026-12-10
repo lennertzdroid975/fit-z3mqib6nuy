@@ -1,6 +1,11 @@
 # FIT
-Privé dashboard. Inhoud is versleuteld.
+Privé dashboard van Len. Sportpagina's zijn versleuteld met een pincode.
 
-## League-tegel (niet verwijderen bij rebuild)
-`league.html` en `league.json` worden bijgehouden door Len's League-project; de sport-build moet ze laten staan en niet overschrijven.
-In `index.html` staat in de wrapper (na `document.close()`) een blok `LEAGUE-KNOP` dat een knop naar `league.html` toevoegt. Neem dat blok mee in de index-template, en houd `league.html` en `league.json` in de `KERN`-lijst van `sw.js`.
+## Voor andere projecten (bv. League)
+- **Eigen pagina toevoegen:** zet je eigen bestanden in de root (bv. `league.html`, `league.json`) en voeg één item toe aan `secties.json`:
+  `{"id":"league","titel":"League of Legends","kort":"League","href":"league.html","icoon":"game","sub":"...","eigenaar":"league"}`
+  Iconen: home, kracht, lopen, weegschaal, game, punt. Het item verschijnt dan vanzelf in de tabbalk en als tegel op de startpagina.
+- De sport-build overschrijft alleen eigen bestanden (index/trainingsplan/loopdagboek/gewicht.html, sw.js, manifest, iconen) en in `secties.json` alleen items met `"eigenaar":"sport"`. Bestanden en items van andere eigenaren blijven staan.
+- Huisstijl om aan te sluiten: achtergrond #f1f1f3, witte kaarten (radius 18px, rand #e2e3e6), tekst #16181c, grijs #555b63, accent #c8452c (op wit als tekst #b13a22), lettertypen Barlow Condensed (koppen) en Barlow.
+- `index.html` bevat nog het blok `LEAGUE-KNOP`; dat wordt overgeslagen zodra de startpagina-tegels er zijn.
+- Voeg nieuwe bestanden ook toe aan `KERN` in `sw.js` voor offline gebruik (de sport-build neemt league.html, league.json en secties.json al mee).
