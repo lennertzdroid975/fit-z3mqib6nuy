@@ -1,0 +1,45 @@
+[
+ {
+  "id": "home",
+  "titel": "Home",
+  "href": "index.html",
+  "icoon": "home",
+  "eigenaar": "sport"
+ },
+ {
+  "id": "training",
+  "titel": "Trainingsplan",
+  "kort": "Training",
+  "href": "trainingsplan.html",
+  "icoon": "kracht",
+  "sub": "Weekritme, Kracht A en B, progressie",
+  "eigenaar": "sport"
+ },
+ {
+  "id": "lopen",
+  "titel": "Loopdagboek",
+  "kort": "Lopen",
+  "href": "loopdagboek.html",
+  "icoon": "lopen",
+  "sub": "Elke run en de ladder naar 5 km",
+  "eigenaar": "sport"
+ },
+ {
+  "id": "gewicht",
+  "titel": "Gewicht en ochtend",
+  "kort": "Gewicht",
+  "href": "gewicht.html",
+  "icoon": "weegschaal",
+  "sub": "Weging tegen de doellijn, achillespijn",
+  "eigenaar": "sport"
+ },
+ {
+  "id": "league",
+  "titel": "League of Legends",
+  "kort": "League",
+  "href": "league.html",
+  "icoon": "game",
+  "sub": "Rank en doelen",
+  "eigenaar": "league"
+ }
+]
