@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>League</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2f2f6"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0c0e"><meta name="color-scheme" content="light dark"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="FIT"><meta name="robots" content="noindex,nofollow"><script>if("serviceWorker"in navigator){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});let rl=0;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(rl||sessionStorage.getItem("fitrl")==="20261210111802")return;rl=1;sessionStorage.setItem("fitrl","20261210111802");location.reload()})}(()=>{const t=localStorage.getItem("fittheme");if(t==="light"||t==="dark"){document.documentElement.style.colorScheme=t;document.documentElement.dataset.theme=t}})()</script><style>/* FIT app designsysteem v2 (10 dec 2026)
+<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>League</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2f2f6"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0c0e"><meta name="color-scheme" content="light dark"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="FIT"><meta name="robots" content="noindex,nofollow"><script>if("serviceWorker"in navigator){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});let rl=0;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(rl||sessionStorage.getItem("fitrl")==="20261210190617")return;rl=1;sessionStorage.setItem("fitrl","20261210190617");location.reload()})}(()=>{const t=localStorage.getItem("fittheme");if(t==="light"||t==="dark"){document.documentElement.style.colorScheme=t;document.documentElement.dataset.theme=t}})()</script><style>/* FIT app designsysteem v2 (10 dec 2026)
    Gebaseerd op Apple HIG + Material 3 principes: 8pt-grid, typeschaal, 44px tikdoelen, licht + donker volgens systeem,
    gegroepeerde achtergrond met kaarten, één accent, monochrome tabbalk met gevuld actief icoon, safe areas.
    Wordt na de eigen stijl van elke pagina geladen en overschrijft die. */
@@ -106,6 +106,30 @@ nav.scroll a:hover,nav.scroll a:focus-visible,nav.scroll a:active{background:var
 
 a.t,.links a{transition:transform .15s var(--ease),border-color .15s}
 a.t:active,.links a:active{transform:scale(.98)}
+
+/* v3: compact en app-gevoel */
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,table{-webkit-user-select:text;user-select:text}
+details.fold{margin-top:var(--sp3);border-top:1px solid var(--app-line)}
+details.fold>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;min-height:48px;font:700 16px Barlow,system-ui,sans-serif;color:inherit}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::after,.foldsec h2::after{content:"";width:9px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s var(--ease);opacity:.6;flex:none;margin-left:12px}
+details.fold[open]>summary::after,.foldsec.open h2::after{transform:rotate(-135deg)}
+.band.track details.fold{border-color:rgba(255,255,255,.2)}
+section.foldsec{padding-top:var(--sp2)!important;padding-bottom:var(--sp2)!important}
+.foldsec h2{display:flex!important;justify-content:space-between;align-items:center;min-height:52px;cursor:pointer;margin:0!important;font-size:24px!important}
+.foldsec>.wrap>*:not(h2),.foldsec>*:not(.wrap):not(h2){display:none}
+.foldsec.open>.wrap>*:not(h2):not([hidden]),.foldsec.open>*:not(.wrap):not(h2):not([hidden]){display:revert}
+.foldsec.open{padding-bottom:var(--sp5)!important}
+.adv.tapx{cursor:pointer}.adv.tapx p{display:none}.adv.tapx.open p{display:block;margin-top:6px}
+.adv.tapx b{margin:0!important;display:flex!important;justify-content:space-between;align-items:center}
+.adv.tapx b::after{content:"";width:8px;height:8px;border:solid var(--app-mut);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s;margin-left:10px;flex:none}
+.adv.tapx.open b::after{transform:rotate(-135deg)}
+.band.top{padding-bottom:0!important}
+section.band:not(.top) h2{margin-bottom:var(--sp3)!important}
+.tabbar .tab,.tabbar .tab:hover,.tabbar .tab:focus-visible{background:transparent!important;border-radius:10px;color:var(--app-mut)!important;padding:4px 2px!important;font-size:11px!important}
+.tabbar .tab[aria-current=page]{color:var(--app-acc-ink)!important}
+@media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important}.kpi b{font-size:28px!important}}
 </style></head><body><header class="appbar" id="fit-bar"><a class="logo" href="index.html" aria-label="FIT, naar start"><img src="icon-192.png" alt="">FIT</a><span class="ttl" id="fit-ttl"></span><span class="sp"></span><span id="fit-tabs-top" style="display:contents"></span>
 <button class="lock" id="fit-theme" title="Thema" aria-label="Thema wisselen"></button><button class="lock" title="Vergrendel" aria-label="Vergrendel" onclick="localStorage.removeItem('fitkey');sessionStorage.removeItem('fitkey');location.href='index.html'"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></svg></button></header>
 <nav class="tabbar" id="fit-tabs" aria-label="Secties"></nav>
