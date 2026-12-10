@@ -5,9 +5,24 @@
  "start_url": "./index.html",
  "scope": "./",
  "display": "standalone",
- "background_color": "#f1f1f3",
- "theme_color": "#ffffff",
+ "background_color": "#f2f2f6",
+ "theme_color": "#f2f2f6",
  "lang": "nl",
+ "description": "Training, hardlopen, gewicht en meer",
+ "shortcuts": [
+  {
+   "name": "Trainingsplan",
+   "url": "./trainingsplan.html"
+  },
+  {
+   "name": "Loopdagboek",
+   "url": "./loopdagboek.html"
+  },
+  {
+   "name": "Gewicht",
+   "url": "./gewicht.html"
+  }
+ ],
  "icons": [
   {
    "src": "icon-192.png",
