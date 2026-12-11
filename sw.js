@@ -1,11 +1,11 @@
 // FIT app service worker. Versie wordt bij elke build vervangen, zodat de app de nieuwe pagina's ophaalt.
-const V = 'fit-20261211074530';
+const V = 'fit-20261211074812';
 const KERN = ['./', 'index.html', 'trainingsplan.html', 'loopdagboek.html', 'gewicht.html', 'invoer.html', 'league.html', 'league.json', 'secties.json', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => Promise.all(KERN.map(u => c.add(new Request(u, {cache: 'reload'})).catch(() => {}))))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V && k !== 'fit-log').map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', e => {
   const r = e.request;
@@ -28,6 +28,7 @@ self.addEventListener('fetch', e => {
 // Ochtendmelding
 self.addEventListener('push', e => {
   let d = {}; try { d = e.data ? e.data.json() : {}; } catch (x) { d = {body: e.data && e.data.text()}; }
+  caches.open('fit-log').then(c => c.put('laatste-push', new Response(new Date().toISOString()))).catch(() => {});
   e.waitUntil(self.registration.showNotification(d.title || 'Goedemorgen Len', {
     body: d.body || 'Ochtendcheck: gewicht, achilles en je werkdag. Tik om in te vullen.',
     icon: 'icon-192.png', badge: 'icon-192.png', tag: 'fit-ochtend', renotify: true, data: {url: d.url || 'invoer.html'}
@@ -41,3 +42,4 @@ self.addEventListener('notificationclick', e => {
     return clients.openWindow(url);
   }));
 });
+self.addEventListener('message', e => { if (e.data === 'versie' && e.source) e.source.postMessage({versie: V}); });
