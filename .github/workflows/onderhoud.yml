@@ -1,0 +1,26 @@
+name: Onderhoud
+# Maandelijks: controleert de app en houdt de repo actief (GitHub zet geplande workflows anders na 60 dagen stil).
+# Faalt deze workflow, dan krijgt de eigenaar een mail van GitHub.
+on:
+  schedule:
+    - cron: '23 6 1 * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Service worker is geldig JavaScript
+        run: node --check sw.js
+      - name: App is online
+        run: curl -fsS "https://lennertzdroid975.github.io/fit-z3mqib6nuy/versie.json"
+      - name: Meldingen-workflow staat aan
+        run: gh workflow list --all | grep -E "^Meldingen\s+active"
+        env: { GH_TOKEN: '${{ github.token }}' }
+      - name: Repo actief houden
+        run: |
+          date -u +"Laatste onderhoudscheck: %Y-%m-%d %H:%M UTC" > onderhoud.txt
+          git config user.name "FIT-app bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add onderhoud.txt; git commit -m "Onderhoud: maandelijkse check" && git push

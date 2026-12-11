@@ -1,11 +1,15 @@
-name: Ochtendmelding
-# Stuurt elke ochtend om 7:00 (Amsterdam) een pushmelding naar de FIT-app.
-# Twee tijden in UTC vanwege zomer/wintertijd; het script slaat de verkeerde over en wacht tot 7:00.
+name: Meldingen
+# Ochtendmelding 7:00 en avondmelding 20:00 (Amsterdam) naar de FIT-app.
+# Twee tijden in UTC per melding vanwege zomer/wintertijd; het script kiest de juiste en wacht tot het exacte tijdstip.
 on:
   schedule:
-    - cron: '40 4 * * *'
-    - cron: '40 5 * * *'
+    - cron: '40 4,5 * * *'
+    - cron: '40 17,18 * * *'
   workflow_dispatch:
+    inputs:
+      soort: { description: 'ochtend of avond', default: 'ochtend' }
+permissions:
+  contents: write
 jobs:
   melding:
     runs-on: ubuntu-latest
@@ -19,3 +23,8 @@ jobs:
         env:
           FIT_PUSH: ${{ secrets.FIT_PUSH }}
           HANDMATIG: ${{ github.event_name == 'workflow_dispatch' }}
+          SOORT: ${{ inputs.soort }}
+      - name: Verlopen telefoons opruimen
+        run: |
+          git config user.name "FIT-app bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add push_subs.enc; git diff --cached --quiet || (git commit -m "Meldingen: verlopen abonnement opgeruimd" && git push)
