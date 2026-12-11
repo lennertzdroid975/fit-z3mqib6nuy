@@ -1,0 +1,24 @@
+name: League-melding
+# Eigenaar: Len's League-project. Verstuurt league-melding.json als pushmelding zodra dat bestand verandert
+# (bv. zondagavond "weekoverzicht staat klaar"). Raakt de sportmeldingen en push_subs.enc niet.
+on:
+  push:
+    branches: [main]
+    paths: ['league-melding.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: { group: league-melding, cancel-in-progress: false }
+jobs:
+  melding:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm install --no-save web-push@3
+      - run: node .github/league-melding.mjs
+        env:
+          FIT_PUSH: ${{ secrets.FIT_PUSH }}
+          HANDMATIG: ${{ github.event_name == 'workflow_dispatch' }}

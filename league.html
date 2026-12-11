@@ -186,32 +186,127 @@ h1,h2{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-heig
 main{max-width:1040px;margin:0 auto;padding:8px 12px 24px;display:grid;gap:12px}
 .hi{padding:4px 4px 8px}.hi h1{font-size:clamp(32px,5vw,44px)}.hi p{margin:2px 0 0;color:var(--app-mut)}
 .c{background:var(--app-card);border:1px solid var(--app-line);border-radius:var(--r-l);padding:16px;box-shadow:var(--sh)}
+.c h2{font-size:24px;margin-bottom:8px}
 .lab{font:700 12px Barlow,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--app-mut)}
 .big{font:800 56px/.95 "Barlow Condensed",sans-serif}.big small{font-size:24px;margin-left:6px;color:var(--app-mut)}
 .mid{font:800 34px/1.05 "Barlow Condensed",sans-serif}.sub{color:var(--app-mut);font-size:14px;margin-top:4px}
 .stats{display:flex;gap:24px;margin-top:12px;flex-wrap:wrap}.stats b{display:block;font:700 22px/1.1 "Barlow Condensed",sans-serif}.stats span{font-size:13px;color:var(--app-mut)}
 .bar{height:6px;border-radius:3px;background:var(--app-card2);margin-top:12px;overflow:hidden}.bar i{display:block;height:100%;background:var(--app-acc)}
-.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media(max-width:640px){.row{grid-template-columns:1fr}}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}@media(max-width:760px){.row{grid-template-columns:1fr}}
 .ok{color:var(--app-good)}.acc{color:var(--app-bad)}
 .links{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
 .links a{display:block;text-align:center;padding:14px;min-height:48px;border-radius:999px;background:#c8452c;color:#fff!important;font-weight:700;text-decoration:none}
 .links a:hover,.links a:focus-visible{background:#a8361f;outline:none}
+#grafiek svg{width:100%;height:auto;display:block}#grafiek .ln{fill:none;stroke:var(--app-acc);stroke-width:2.5;stroke-linejoin:round}
+#grafiek .pt{fill:var(--app-acc)}#grafiek .gl{stroke:var(--app-line);stroke-dasharray:4 4}#grafiek .gd{stroke:var(--app-good);stroke-dasharray:6 4}
+#grafiek text{font:600 13px Barlow,sans-serif;fill:var(--app-mut)}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.seg button{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--app-line);background:var(--app-card2);color:var(--app-ink);font:600 15px Barlow,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--app-ink);color:var(--app-bg);border-color:var(--app-ink)}
+.seg.wl button{flex:1;font-size:18px}.seg.wl button.w[aria-pressed=true]{background:var(--app-good);border-color:var(--app-good);color:#fff}
+.seg.wl button.l[aria-pressed=true]{background:var(--app-bad);border-color:var(--app-bad);color:#fff}
+.step{display:flex;align-items:center;gap:12px;margin:6px 0 14px}.step button{width:44px;height:44px;border-radius:50%;border:1px solid var(--app-line);background:var(--app-card2);color:var(--app-ink);font:700 22px Barlow,sans-serif;cursor:pointer}
+.step output{font:800 34px "Barlow Condensed",sans-serif;min-width:2ch;text-align:center}
+textarea{width:100%;min-height:64px;border-radius:var(--r-m);border:1px solid var(--app-line);background:var(--app-card2);color:var(--app-ink);font:16px Barlow,sans-serif;padding:10px;margin:6px 0 14px}
+.go{width:100%;min-height:52px;border:0;border-radius:999px;background:linear-gradient(135deg,#c8452c,#a2341d);color:#fff;font:800 18px Barlow,sans-serif;cursor:pointer}
+.go:disabled{opacity:.45}
+.stop{border-radius:var(--r-l);padding:16px;background:linear-gradient(135deg,#c8452c,#a2341d);color:#fff}.stop h2{color:#fff;font-size:28px}
+.games{list-style:none;margin:8px 0 0;padding:0}.games li{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-top:1px solid var(--app-line);font-size:15px}
+.games b.w{color:var(--app-good)}.games b.l{color:var(--app-bad)}.games span{color:var(--app-mut)}
 </style>
-<main><div class="hi"><h1>League of Legends</h1><p id="d">Laden…</p></div><div id="c"></div></main>
+<main><div class="hi"><h1>League of Legends</h1><p id="d">Laden…</p></div>
+<div id="c"></div>
+<div id="stop" hidden></div>
+<section class="c" id="sessie"><h2>Game invullen</h2><div class="sub" style="margin:-4px 0 10px">Na elke game, 20 seconden. Ik neem het mee in je review.</div>
+ <div class="lab">Uitslag</div><div class="seg wl" data-k="uitslag"><button class="w" type="button" data-v="W">Winst</button><button class="l" type="button" data-v="L">Verlies</button></div>
+ <div class="lab">Champion</div><div class="seg" data-k="champ" id="champs"></div>
+ <div class="lab">Wards geplaatst</div><div class="step"><button type="button" id="wm" aria-label="Minder">−</button><output id="wo">0</output><button type="button" id="wp" aria-label="Meer">+</button><span class="sub" id="wd"></span></div>
+ <div class="lab">Focuspunt gehaald?</div><div class="seg" data-k="focus"><button type="button" data-v="ja">Ja</button><button type="button" data-v="deels">Deels</button><button type="button" data-v="nee">Nee</button></div>
+ <div class="lab">Hoe voelde het?</div><div class="seg" data-k="gevoel"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button><button type="button" data-v="5">5</button></div>
+ <div class="lab">Notitie (mag leeg)</div><textarea id="nt" placeholder="Bijv. vroege death level 3, gank van jungle"></textarea>
+ <button class="go" id="opslaan" type="button" disabled>Opslaan</button>
+ <div class="sub" id="msg" role="status"></div>
+ <div id="vandaag"></div>
+</section>
+</main>
 <script>
-// Data staat in league.json en wordt bijgewerkt door Len's League-project.
-fetch('league.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{
- const e=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
- document.getElementById('d').textContent=[j.riot_id,'bijgewerkt '+j.bijgewerkt].filter(Boolean).join(' · ');
+// League-pagina. Data in league.json, bijgewerkt door Len's League-project (rank, week, verloop, form-instellingen).
+// Games die Len hier invult staan in localStorage 'leaguelog' en gaan naar het Google-formulier zodra league.json dat noemt.
+(()=>{
+const $=id=>document.getElementById(id),e=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const TIERS=['IRON','BRONZE','SILVER','GOLD','PLATINUM','EMERALD','DIAMOND','MASTER'];
+const waarde=(rank,lp)=>{const m=String(rank||'').trim().match(/^(\w+)\s*(\d)?/);if(!m)return null;const t=TIERS.indexOf(m[1].toUpperCase());if(t<0)return null;
+ return t*400+(m[2]?(4-+m[2])*100:0)+(+lp||0)};
+const naam=v=>{const t=Math.floor(v/400),d=4-Math.floor((v%400)/100);const n=TIERS[t]||'';return n.charAt(0)+n.slice(1).toLowerCase()+(t<7?' '+d:'')};
+const vd=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+let J={};
+const grafiek=j=>{const P=(j.verloop||[]).map(p=>({d:p.d,v:waarde(p.rank,p.lp)})).filter(p=>p.v!=null);
+ const nu=waarde(j.rank,j.lp);if(nu!=null&&(!P.length||P[P.length-1].d!==j.bijgewerkt))P.push({d:j.bijgewerkt,v:nu});
+ if(P.length<2)return '<div class="sub">Grafiek verschijnt zodra er meer metingen zijn.</div>';
+ const tus=waarde(String(j.tussenstap||'').replace(/ eind.*$/,''),0),doel=waarde(j.doel+(/\d/.test(j.doel)?'':' 4'),0);
+ const vs=P.map(p=>p.v).concat([tus,doel].filter(x=>x!=null));let lo=Math.floor((Math.min(...vs)-20)/100)*100,hi=Math.ceil((Math.max(...vs)+20)/100)*100;
+ const W=420,H=230,L=78,R=8,T=10,B=24,t0=+new Date(P[0].d),t1=+new Date(P[P.length-1].d)||t0+1;
+ const x=t=>L+(W-L-R)*((+new Date(t)-t0)/((t1-t0)||1)),y=v=>T+(H-T-B)*(1-(v-lo)/(hi-lo));
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="LP-verloop">`;
+ for(let v=lo;v<=hi;v+=100)s+=`<line class="gl" x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${naam(v)}</text>`;
+ if(tus!=null&&tus<=hi)s+=`<line class="gd" x1="${L}" x2="${W-R}" y1="${y(tus)}" y2="${y(tus)}"/>`;
+ if(doel!=null&&doel<=hi)s+=`<line class="gd" x1="${L}" x2="${W-R}" y1="${y(doel)}" y2="${y(doel)}"/>`;
+ s+=`<polyline class="ln" points="${P.map(p=>x(p.d)+','+y(p.v)).join(' ')}"/>`+P.map(p=>`<circle class="pt" cx="${x(p.d)}" cy="${y(p.v)}" r="4"><title>${e(p.d)}: ${naam(p.v)} ${p.v%100} LP</title></circle>`).join('');
+ const dl=d=>new Date(d).toLocaleDateString('nl-NL',{day:'numeric',month:'short'});
+ s+=`<text x="${L}" y="${H-6}">${dl(P[0].d)}</text><text x="${W-R}" y="${H-6}" text-anchor="end">${dl(P[P.length-1].d)}</text></svg>`;
+ const nog=tus!=null&&nu!=null&&tus>nu?`<div class="sub">Nog ${tus-nu} LP tot ${e(String(j.tussenstap).replace(/ eind.*$/,''))} (stippellijn).</div>`:'';return s+nog};
+const toon=j=>{J=j;
+ $('d').textContent=[j.riot_id,'bijgewerkt '+j.bijgewerkt].filter(Boolean).join(' · ');
  const m=String(j.seizoen||'').match(/(\d+)\s*W\D+(\d+)\s*L/i);let st='';
- if(m){const w=+m[1],l=+m[2],p=w+l?Math.round(w/(w+l)*100):0;st=`<div class="stats"><div><b class="${p>=50?'ok':'acc'}">${p}%</b><span>winrate</span></div><div><b>${w}</b><span>gewonnen</span></div><div><b>${l}</b><span>verloren</span></div></div>`}
+ if(m){const w=+m[1],l=+m[2],p=w+l?Math.round(w/(w+l)*100):0;st=`<div class="stats"><div><b class="${p>=50?'ok':'acc'}">${p}%</b><span>winrate seizoen</span></div><div><b>${w}</b><span>gewonnen</span></div><div><b>${l}</b><span>verloren</span></div></div>`}
+ const wk=j.week||{},wn=(+wk.w||0)+(+wk.l||0),wp=wn?Math.round(wk.w/wn*100):null,wd=+j.wards_doel||8;
  const lp=Math.max(0,Math.min(100,+j.lp||0));
- document.getElementById('c').innerHTML=
+ $('c').innerHTML=
  `<div class="c"><div class="lab">Rank</div><div class="big">${e(j.rank)}<small>${e(j.lp)} LP</small></div>
    <div class="bar" aria-hidden="true"><i style="width:${lp}%"></i></div><div class="sub">${e(j.rol)} · main ${e(j.main)} · ${e(j.seizoen)}</div>${st}</div>
-  <div class="row"><div class="c"><div class="lab">Doel</div><div class="mid">${e(j.doel)}</div><div class="sub">Tussenstap: ${e(j.tussenstap)}</div></div>
-  <div class="c"><div class="lab">Focus</div><div class="mid">${e(j.focus)}</div></div></div>
+  <div class="row"><div class="c"><div class="lab">Deze week</div><div class="mid ${wp==null?'':wp>=50?'ok':'acc'}">${wn?`${wk.w}W ${wk.l}L`:'Nog geen games'}</div><div class="sub">${wp!=null?wp+'% winrate · ':''}sinds ${e(wk.van||'maandag')}</div></div>
+  <div class="c"><div class="lab">Focus</div><div class="mid">${e(j.focus)}</div><div class="sub">${wk.wards_gem!=null?`Gemiddeld ${e(wk.wards_gem)} wards deze week <b class="${wk.wards_gem>=wd?'ok':'acc'}">${wk.wards_gem>=wd?'✓':'nog niet'}</b>`:''}</div></div>
+  <div class="c"><div class="lab">Doel</div><div class="mid">${e(j.doel)}</div><div class="sub">Tussenstap: ${e(j.tussenstap)}</div></div></div>
+  <div class="c" id="grafiek"><div class="lab" style="margin-bottom:8px">LP-verloop</div>${grafiek(j)}</div>
+  ${j.weekoverzicht?`<div class="c"><div class="lab">Weekoverzicht ${e(j.weekoverzicht.d)}</div><div style="margin-top:6px;white-space:pre-line">${e(j.weekoverzicht.tekst)}</div></div>`:''}
+  ${j.laatste_review?`<div class="c"><div class="lab">Laatste review ${e(j.laatste_review.d)}</div><div style="margin-top:6px;white-space:pre-line">${e(j.laatste_review.tekst)}</div></div>`:''}
   <div class="links">${(j.links||[]).map(x=>`<a href="${e(x.url)}" target="_blank" rel="noopener">${e(x.naam)}</a>`).join('')}</div>`;
-}).catch(()=>{document.getElementById('d').textContent='Kon League-gegevens niet laden.'});
+ $('champs').innerHTML=(j.champs||['Malphite','Mordekaiser','Garen','Renekton']).concat(['Anders']).map(c=>`<button type="button" data-v="${e(c)}">${e(c)}</button>`).join('');
+ $('wd').textContent='doel '+wd+'+';
+ if(!F.champ&&j.main){F.champ=j.main;sel()}
+ verstuur();vandaag();
+};
+// ---- invulscherm ----
+const F={wards:0};
+const sel=()=>{document.querySelectorAll('#sessie .seg').forEach(g=>g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',F[g.dataset.k]===b.dataset.v)));
+ $('wo').textContent=F.wards;$('opslaan').disabled=!F.uitslag};
+$('sessie').addEventListener('click',ev=>{const b=ev.target.closest('.seg button');if(!b)return;const k=b.parentElement.dataset.k;F[k]=F[k]===b.dataset.v?undefined:b.dataset.v;sel()});
+$('wm').onclick=()=>{F.wards=Math.max(0,F.wards-1);sel()};$('wp').onclick=()=>{F.wards=Math.min(40,F.wards+1);sel()};
+const log=()=>{try{return JSON.parse(localStorage.getItem('leaguelog')||'[]')}catch(x){return[]}},bewaar=L=>localStorage.setItem('leaguelog',JSON.stringify(L.slice(-300)));
+const melding=async(t,b)=>{try{if(Notification.permission!=='granted')return;const r=await navigator.serviceWorker.ready;r.showNotification(t,{body:b,icon:'icon-192.png',badge:'icon-192.png',tag:'league-stop',data:{url:'league.html'}})}catch(x){}};
+const vandaag=()=>{const T=vd(),G=log().filter(g=>g.datum===T);let h='';
+ if(G.length)h=`<div class="lab" style="margin-top:18px">Vandaag · ${G.filter(g=>g.uitslag==='W').length}W ${G.filter(g=>g.uitslag==='L').length}L</div><ul class="games">`+
+  G.slice().reverse().map(g=>`<li><b class="${g.uitslag==='W'?'w':'l'}">${g.uitslag==='W'?'Winst':'Verlies'}</b><span>${e(g.champ||'')} · ${e(g.wards)} wards${g.focus?' · focus '+e(g.focus):''}</span><span>${e(g.tijd)}${g.verstuurd?' ✓':''}</span></li>`).join('')+'</ul>';
+ $('vandaag').innerHTML=h;
+ const n=G.length,twee=n>=2&&G[n-1].uitslag==='L'&&G[n-2].uitslag==='L',blok=n>0&&n%4===0&&!twee;
+ $('stop').hidden=!(twee||blok);
+ $('stop').innerHTML=twee?'<div class="stop"><h2>Stop voor vandaag</h2><div>Twee verliezen op rij. Afspraak is afspraak: morgen fris verder.</div></div>'
+  :blok?`<div class="stop" style="background:var(--app-navy)"><h2>Blok van ${n} klaar</h2><div>Even pauze: water, rekken, en pas daarna eventueel een nieuw blok.</div></div>`:'';
+ return{twee,blok,n}};
+const verstuur=async()=>{const f=J.formulier;if(!f||!f.action||!f.velden)return;const L=log();let ok=0;
+ for(const g of L){if(g.verstuurd)continue;const p=new URLSearchParams();
+  for(const[k,id]of Object.entries(f.velden)){const v=k==='moment'?g.datum+' '+g.tijd:g[k];if(v!=null&&v!=='')p.append(id,String(v))}
+  try{await fetch(f.action,{method:'POST',mode:'no-cors',body:p});g.verstuurd=1;ok++}catch(x){break}}
+ if(ok){bewaar(L);vandaagOnly()}};
+const vandaagOnly=()=>{vandaag()};
+$('opslaan').onclick=async()=>{const d=new Date(),L=log();
+ L.push({datum:vd(),tijd:d.toTimeString().slice(0,5),uitslag:F.uitslag,champ:F.champ||'',wards:F.wards,focus:F.focus||'',gevoel:F.gevoel||'',notitie:$('nt').value.trim()});bewaar(L);
+ const champ=F.champ;Object.keys(F).forEach(k=>delete F[k]);F.wards=0;F.champ=champ;$('nt').value='';sel();
+ const s=vandaag();$('msg').textContent=J.formulier?'Opgeslagen en verstuurd.':'Opgeslagen op dit toestel.';await verstuur();
+ if(s.twee){melding('Stop voor vandaag','Twee verliezen op rij. Morgen fris verder.');$('stop').scrollIntoView({behavior:'smooth'})}
+ else if(s.blok)melding('Blok klaar','Even pauze voor je verder speelt.')};
+sel();
+fetch('league.json',{cache:'no-store'}).then(r=>r.json()).then(toon).catch(()=>{$('d').textContent='Kon League-gegevens niet laden.';vandaag()});
+})();
 </script>
 </body></html>
