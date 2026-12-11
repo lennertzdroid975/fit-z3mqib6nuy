@@ -1,0 +1,21 @@
+name: Ochtendmelding
+# Stuurt elke ochtend om 7:00 (Amsterdam) een pushmelding naar de FIT-app.
+# Twee tijden in UTC vanwege zomer/wintertijd; het script slaat de verkeerde over en wacht tot 7:00.
+on:
+  schedule:
+    - cron: '40 4 * * *'
+    - cron: '40 5 * * *'
+  workflow_dispatch:
+jobs:
+  melding:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm install --no-save web-push@3
+      - run: node .github/ochtendmelding.mjs
+        env:
+          FIT_PUSH: ${{ secrets.FIT_PUSH }}
+          HANDMATIG: ${{ github.event_name == 'workflow_dispatch' }}
