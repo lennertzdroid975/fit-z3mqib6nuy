@@ -1,5 +1,5 @@
 // FIT app service worker. Versie wordt bij elke build vervangen, zodat de app de nieuwe pagina's ophaalt.
-const V = 'fit-20261211082057';
+const V = 'fit-20261211085714';
 caches.open('fit-log').then(c => c.put('sw-versie', new Response(V))).catch(() => {});
 const KERN = ['./', 'index.html', 'trainingsplan.html', 'loopdagboek.html', 'gewicht.html', 'invoer.html', 'league.html', 'league.json', 'secties.json', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => {
