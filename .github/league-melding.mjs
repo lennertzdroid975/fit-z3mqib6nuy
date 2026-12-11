@@ -16,10 +16,11 @@ const subs = JSON.parse(Buffer.concat([d.update(raw.subarray(12, raw.length - 16
 webpush.setVapidDetails('https://lennertzdroid975.github.io/fit-z3mqib6nuy/', PUB, priv);
 // soort 'league' valt in de service worker in de standaardtak: die toont title/body/url uit de melding zelf
 const body = JSON.stringify({ soort: 'league', title: m.titel, body: m.tekst || '', url: m.url || 'league.html' });
-let ok = 0;
+let ok = 0, verlopen = 0;
 for (const s of subs) {
   try { await webpush.sendNotification(s, body, { TTL: 6 * 3600, urgency: 'normal' }); ok++; }
-  catch (e) { console.log('Mislukt (' + (e.statusCode || '?') + ') voor ' + new URL(s.endpoint).host); }
+  catch (e) { if ([404, 410].includes(e.statusCode)) verlopen++; console.log('Mislukt (' + (e.statusCode || '?') + ') voor ' + new URL(s.endpoint).host); }
 }
 console.log('league: verstuurd ' + ok + '/' + subs.length + ' (' + (m.id || '') + ')');
-if (!ok && subs.length) process.exit(1);
+// verlopen abonnementen ruimt de sportworkflow op; alleen echte fouten laten falen
+if (!ok && subs.length > verlopen) process.exit(1);
