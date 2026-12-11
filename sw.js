@@ -1,5 +1,5 @@
 // FIT app service worker. Versie wordt bij elke build vervangen, zodat de app de nieuwe pagina's ophaalt.
-const V = 'fit-20261211070556';
+const V = 'fit-20261211071416';
 const KERN = ['./', 'index.html', 'trainingsplan.html', 'loopdagboek.html', 'gewicht.html', 'invoer.html', 'league.html', 'league.json', 'secties.json', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => Promise.all(KERN.map(u => c.add(new Request(u, {cache: 'reload'})).catch(() => {}))))).then(() => self.skipWaiting()));
@@ -23,4 +23,21 @@ self.addEventListener('fetch', e => {
       const k = res.clone(); caches.open(V).then(c => c.put(r, k)); return res;
     })));
   }
+});
+
+// Ochtendmelding
+self.addEventListener('push', e => {
+  let d = {}; try { d = e.data ? e.data.json() : {}; } catch (x) { d = {body: e.data && e.data.text()}; }
+  e.waitUntil(self.registration.showNotification(d.title || 'Goedemorgen Len', {
+    body: d.body || 'Ochtendcheck: gewicht, achilles en je werkdag. Tik om in te vullen.',
+    icon: 'icon-192.png', badge: 'icon-192.png', tag: 'fit-ochtend', renotify: true, data: {url: d.url || 'invoer.html'}
+  }));
+});
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  const url = new URL(e.notification.data && e.notification.data.url || 'invoer.html', self.registration.scope).href;
+  e.waitUntil(clients.matchAll({type: 'window', includeUncontrolled: true}).then(cs => {
+    for (const c of cs) { if ('navigate' in c) return c.focus().then(() => c.navigate(url)); }
+    return clients.openWindow(url);
+  }));
 });
