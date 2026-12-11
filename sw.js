@@ -1,5 +1,5 @@
 // FIT app service worker. Versie wordt bij elke build vervangen, zodat de app de nieuwe pagina's ophaalt.
-const V = 'fit-20261211075405';
+const V = 'fit-20261211082057';
 caches.open('fit-log').then(c => c.put('sw-versie', new Response(V))).catch(() => {});
 const KERN = ['./', 'index.html', 'trainingsplan.html', 'loopdagboek.html', 'gewicht.html', 'invoer.html', 'league.html', 'league.json', 'secties.json', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => {
@@ -27,14 +27,37 @@ self.addEventListener('fetch', e => {
   }
 });
 
-// Ochtendmelding
+// Meldingen (ochtend 7:00, avond 20:00). Slim: leest de status die de app in cache 'fit-log' zet.
+const isoD = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+async function leesStatus() { try { const c = await caches.open('fit-log'), m = await c.match('status'); return m ? await m.json() : {}; } catch (x) { return {}; } }
+async function stil(titel, tekst) { // gebruiker hoeft niets: korte stille melding die meteen weer verdwijnt
+  await self.registration.showNotification(titel, {body: tekst, icon: 'icon-192.png', badge: 'icon-192.png', tag: 'fit-stil', silent: true});
+  await new Promise(r => setTimeout(r, 2500));
+  (await self.registration.getNotifications({tag: 'fit-stil'})).forEach(n => n.close());
+}
 self.addEventListener('push', e => {
   let d = {}; try { d = e.data ? e.data.json() : {}; } catch (x) { d = {body: e.data && e.data.text()}; }
   caches.open('fit-log').then(c => c.put('laatste-push', new Response(new Date().toISOString()))).catch(() => {});
-  e.waitUntil(self.registration.showNotification(d.title || 'Goedemorgen Len', {
-    body: d.body || 'Ochtendcheck: gewicht, achilles en je werkdag. Tik om in te vullen.',
-    icon: 'icon-192.png', badge: 'icon-192.png', tag: 'fit-ochtend', renotify: true, data: {url: d.url || 'invoer.html'}
-  }));
+  e.waitUntil((async () => {
+    const st = await leesStatus(), nu = new Date(), T = isoD(nu), ing = (st.ingevuld || {})[T] || {};
+    const plan = ((st.plan || {})[T] || []).map(x => x === 'Pees' ? 'Peesblok' : x).filter(x => x !== 'Rust');
+    const opts = {icon: 'icon-192.png', badge: 'icon-192.png', renotify: true};
+    if (d.soort === 'avond') {
+      const gedaan = ing.training || [], open = plan.filter(x => !gedaan.includes(x));
+      if (!open.length || gedaan.includes('Niets')) return stil('FIT', 'Niets meer in te vullen vandaag');
+      const kracht = open.some(x => /^Kracht|Peesblok/.test(x));
+      return self.registration.showNotification('Hoe ging ' + open.join(' + ') + '?', Object.assign(opts, {tag: 'fit-avond',
+        body: kracht ? 'Tik om je training per oefening in te vullen.' : 'Tik om in te vullen. Strava-runs haal ik zelf op.', data: {url: kracht ? 'gym.html' : 'invoer.html'}}));
+    }
+    if (d.soort === 'ochtend' && (ing.gewicht || (st.gewogen || []).includes(T))) return stil('FIT', 'Vandaag al ingevuld ✓');
+    let body = d.body || 'Gewicht, achilles en je werkdag invullen? Tik hier.';
+    if (d.soort === 'ochtend') {
+      body = 'Gewicht, achilles en werkdag invullen? Tik hier.' + (plan.length ? ' Vandaag: ' + plan.join(' + ') + '.' : '');
+      if (nu.getDay() === 1 && st.week) body = st.week + ' ' + body;
+    }
+    return self.registration.showNotification(d.title || (nu.getDay() === 1 && d.soort === 'ochtend' ? 'Goedemorgen Len · weekrapport' : 'Goedemorgen Len'),
+      Object.assign(opts, {body, tag: 'fit-ochtend', data: {url: d.url || 'invoer.html'}}));
+  })());
 });
 self.addEventListener('notificationclick', e => {
   e.notification.close();
