@@ -293,9 +293,9 @@ const vandaag=()=>{const T=vd(),G=log().filter(g=>g.datum===T);let h='';
  $('stop').innerHTML=twee?'<div class="stop"><h2>Stop voor vandaag</h2><div>Twee verliezen op rij. Afspraak is afspraak: morgen fris verder.</div></div>'
   :blok?`<div class="stop" style="background:var(--app-navy)"><h2>Blok van ${n} klaar</h2><div>Even pauze: water, rekken, en pas daarna eventueel een nieuw blok.</div></div>`:'';
  return{twee,blok,n}};
-const verstuur=async()=>{const f=J.formulier;if(!f||!f.action||!f.velden)return;const L=log();let ok=0;
+const verstuur=async()=>{const f=J.formulier;if(!f||!f.action||!f.veld)return;const L=log();let ok=0;
  for(const g of L){if(g.verstuurd)continue;const p=new URLSearchParams();
-  for(const[k,id]of Object.entries(f.velden)){const v=k==='moment'?g.datum+' '+g.tijd:g[k];if(v!=null&&v!=='')p.append(id,String(v))}
+  p.append(f.veld,[g.datum+' '+g.tijd,g.uitslag==='W'?'WIN':'LOSS',g.champ,g.wards+' wards','focus '+(g.focus||'-'),'gevoel '+(g.gevoel||'-'),g.notitie||''].join(' | '));
   try{await fetch(f.action,{method:'POST',mode:'no-cors',body:p});g.verstuurd=1;ok++}catch(x){break}}
  if(ok){bewaar(L);vandaagOnly()}};
 const vandaagOnly=()=>{vandaag()};

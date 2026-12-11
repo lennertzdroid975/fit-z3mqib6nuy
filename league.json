@@ -3,7 +3,12 @@
   "riot_id": "LENNERT#SMP",
   "rol": "Top",
   "main": "Malphite",
-  "champs": ["Malphite", "Mordekaiser", "Garen", "Renekton"],
+  "champs": [
+    "Malphite",
+    "Mordekaiser",
+    "Garen",
+    "Renekton"
+  ],
   "rank": "Platinum 4",
   "lp": 36,
   "doel": "Emerald",
@@ -11,16 +16,41 @@
   "focus": "8+ wards per game",
   "wards_doel": 8,
   "seizoen": "40W 42L",
-  "week": {"van": "2026-12-07", "w": 5, "l": 3, "wards_gem": 4.6},
+  "week": {
+    "van": "2026-12-07",
+    "w": 5,
+    "l": 3,
+    "wards_gem": 4.6
+  },
   "verloop": [
-    {"d": "2026-12-09", "rank": "Gold 1", "lp": 84},
-    {"d": "2026-12-10", "rank": "Platinum 4", "lp": 36}
+    {
+      "d": "2026-12-09",
+      "rank": "Gold 1",
+      "lp": 84
+    },
+    {
+      "d": "2026-12-10",
+      "rank": "Platinum 4",
+      "lp": 36
+    }
   ],
   "weekoverzicht": null,
-  "laatste_review": {"d": "2026-12-09", "tekst": "3W 1L, gepromoveerd naar Plat 4. Werkpunt: meer wards (2 tot 6 per game)."},
-  "formulier": null,
+  "laatste_review": {
+    "d": "2026-12-09",
+    "tekst": "3W 1L, gepromoveerd naar Plat 4. Werkpunt: meer wards (2 tot 6 per game)."
+  },
+  "formulier": {
+    "action": "https://docs.google.com/forms/d/e/1FAIpQLSfv9ACkKe6v9A42Fq0BukTVNvgMBSQu9xsfqIXOJ4GO2yOPPw/formResponse",
+    "veld": "entry.79621728"
+  },
   "links": [
-    {"naam": "op.gg", "url": "https://op.gg/lol/summoners/euw/LENNERT-SMP"},
-    {"naam": "Matchup-spiekbrief", "url": "https://claude.ai/artifact/AbvT91SWFJwfLv8f4CpuGH"}
+    {
+      "naam": "op.gg",
+      "url": "https://op.gg/lol/summoners/euw/LENNERT-SMP"
+    },
+    {
+      "naam": "Matchup-spiekbrief",
+      "url": "https://claude.ai/artifact/AbvT91SWFJwfLv8f4CpuGH"
+    }
   ]
 }
