@@ -11,3 +11,9 @@ Privé dashboard van Len. Sportpagina's zijn versleuteld met een pincode.
 - Huisstijl om aan te sluiten: achtergrond #f1f1f3, witte kaarten (radius 18px, rand #e2e3e6), tekst #16181c, grijs #555b63, accent #c8452c (op wit als tekst #b13a22), lettertypen Barlow Condensed (koppen) en Barlow.
 - `index.html` bevat nog het blok `LEAGUE-KNOP`; dat wordt overgeslagen zodra de startpagina-tegels er zijn.
 - Voeg nieuwe bestanden ook toe aan `KERN` in `sw.js` voor offline gebruik (de sport-build neemt league.html, league.json en secties.json al mee).
+
+## App-balk (11 dec 2026)
+De balk bovenin en de tabbalk onderin staan in `app-balk.html` (gegenereerd door het Sport-project, niet bewerken).
+Invullen zit nu helemaal rechts in de tabbalk en opent een keuzemenu (ochtendcheck, eten, training, League-game → `league.html#sessie`).
+Een pagina van een ander project (zoals league.html) die er hetzelfde uit wil zien: vervang de eigen kopie van de balk door de inhoud van `app-balk.html`
+(deel onder `<!--HEAD-->` in `<head>`, deel onder `<!--BODY-->` direct na `<body>`).
