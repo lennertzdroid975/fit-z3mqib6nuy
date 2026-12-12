@@ -1,5 +1,5 @@
 {
-  "bijgewerkt": "2026-12-11",
+  "bijgewerkt": "2026-12-12",
   "riot_id": "LENNERT#SMP",
   "rol": "Top",
   "main": "Malphite",
@@ -10,17 +10,17 @@
     "Renekton"
   ],
   "rank": "Platinum 4",
-  "lp": 36,
+  "lp": 59,
   "doel": "Emerald",
   "tussenstap": "Platinum 2 eind januari",
   "focus": "8+ wards per game",
   "wards_doel": 8,
-  "seizoen": "40W 42L",
+  "seizoen": "41W 42L",
   "week": {
     "van": "2026-12-07",
-    "w": 5,
+    "w": 6,
     "l": 3,
-    "wards_gem": 4.6
+    "wards_gem": 5.1
   },
   "verloop": [
     {
@@ -32,12 +32,17 @@
       "d": "2026-12-10",
       "rank": "Platinum 4",
       "lp": 36
+    },
+    {
+      "d": "2026-12-12",
+      "rank": "Platinum 4",
+      "lp": 59
     }
   ],
   "weekoverzicht": null,
   "laatste_review": {
-    "d": "2026-12-09",
-    "tekst": "3W 1L, gepromoveerd naar Plat 4. Werkpunt: meer wards (2 tot 6 per game)."
+    "d": "2026-12-12",
+    "tekst": "Win met Renekton tegen Shen (9/4/8), 9 wards: doel gehaald. Werkpunt: na een gewonnen lane meedoen in de midgame. Ga mee met TP als Shen ult of TP gebruikt, of pak zijn toren; je KP was 35%."
   },
   "formulier": {
     "action": "https://docs.google.com/forms/d/e/1FAIpQLSfv9ACkKe6v9A42Fq0BukTVNvgMBSQu9xsfqIXOJ4GO2yOPPw/formResponse",
