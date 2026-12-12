@@ -19,7 +19,7 @@ if (process.env.HANDMATIG !== 'true') {
 const raw = Buffer.from(readFileSync('push_subs.enc', 'utf8').trim(), 'base64');
 const d = createDecipheriv('aes-256-gcm', aes, raw.subarray(0, 12)); d.setAuthTag(raw.subarray(raw.length - 16));
 const subs = JSON.parse(Buffer.concat([d.update(raw.subarray(12, raw.length - 16)), d.final()]).toString());
-webpush.setVapidDetails('https://lennertzdroid975.github.io/fit-z3mqib6nuy/', PUB, priv);
+webpush.setVapidDetails('https://lz-app.pages.dev/', PUB, priv);
 // de app (service worker) maakt de tekst zelf, op basis van wat je al hebt ingevuld en wat er gepland staat
 const body = JSON.stringify({ soort, url: 'invoer.html' });
 let ok = 0; const weg = [];

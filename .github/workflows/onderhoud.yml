@@ -15,8 +15,8 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: Service worker is geldig JavaScript
         run: node --check sw.js
-      - name: App is online
-        run: curl -fsS "https://lennertzdroid975.github.io/fit-z3mqib6nuy/versie.json"
+      - name: App is online en afgeschermd
+        run: c=$(curl -s -o /dev/null -w "%{http_code}" https://lz-app.pages.dev/versie.json); echo "status $c"; case $c in 302|401|403) ;; *) exit 1;; esac  # online en achter Cloudflare Access (200 = NIET afgeschermd)
       - name: Meldingen-workflow staat aan
         run: gh workflow list --all | grep -E "^Meldingen\s+active"
         env: { GH_TOKEN: '${{ github.token }}' }
