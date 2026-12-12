@@ -1,5 +1,5 @@
 // FIT app service worker. Versie wordt bij elke build vervangen, zodat de app de nieuwe pagina's ophaalt.
-const V = 'fit-20261211150156';
+const V = 'fit-20261212060642';
 caches.open('fit-log').then(c => c.put('sw-versie', new Response(V))).catch(() => {});
 const KERN = ['./', 'index.html', 'trainingsplan.html', 'loopdagboek.html', 'gewicht.html', 'invoer.html', 'eten.html', 'gym.html', 'league.html', 'league.json', 'secties.json', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => {
@@ -68,3 +68,14 @@ self.addEventListener('notificationclick', e => {
   }));
 });
 self.addEventListener('message', e => { if (e.data === 'versie' && e.source) e.source.postMessage({versie: V}); });
+
+// Abonnement vernieuwd door de browser: meteen opnieuw aanmelden en doorgeven
+self.addEventListener('pushsubscriptionchange', e => {
+  e.waitUntil((async () => {
+    const oud = e.oldSubscription, opts = oud && oud.options ? oud.options : null;
+    const sub = e.newSubscription || (opts ? await self.registration.pushManager.subscribe(opts) : null);
+    if (!sub) return;
+    const bd = new URLSearchParams(); bd.set('entry.960229494', JSON.stringify({v: 1, type: 'push', sub: sub.toJSON(), verstuurd: new Date().toISOString(), auto: 'sw'}));
+    await fetch('https://docs.google.com/forms/d/e/1FAIpQLSf5IUe_Y_k7nB95U2T-3P_sJ3Vv0IWPMmpliKsLRFUIr4mWEA/formResponse', {method: 'POST', mode: 'no-cors', body: bd});
+  })().catch(() => {}));
+});

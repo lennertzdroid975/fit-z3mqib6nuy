@@ -1,6 +1,6 @@
-<!-- LZ app-balk, versie 20261211150156. Zet het <style>/<link>-deel in <head> en de rest direct na <body>. Niet bewerken: wordt gegenereerd door het Sport-project. -->
+<!-- LZ app-balk, versie 20261212060642. Zet het <style>/<link>-deel in <head> en de rest direct na <body>. Niet bewerken: wordt gegenereerd door het Sport-project. -->
 <!--HEAD-->
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2f2f6"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0c0e"><meta name="color-scheme" content="light dark"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="FIT"><meta name="robots" content="noindex,nofollow"><script>if("serviceWorker"in navigator){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});let rl=0;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(rl||sessionStorage.getItem("fitrl")==="20261211150156")return;rl=1;sessionStorage.setItem("fitrl","20261211150156");location.reload()})}(()=>{const t=localStorage.getItem("fittheme");if(t==="light"||t==="dark"){document.documentElement.style.colorScheme=t;document.documentElement.dataset.theme=t}})()</script><style>/* FIT app designsysteem v2 (10 dec 2026)
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2f2f6"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0c0e"><meta name="color-scheme" content="light dark"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="FIT"><meta name="robots" content="noindex,nofollow"><script>if("serviceWorker"in navigator){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});let rl=0;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(rl||sessionStorage.getItem("fitrl")==="20261212060642")return;rl=1;sessionStorage.setItem("fitrl","20261212060642");location.reload()})}(()=>{const t=localStorage.getItem("fittheme");if(t==="light"||t==="dark"){document.documentElement.style.colorScheme=t;document.documentElement.dataset.theme=t}})()</script><style>/* FIT app designsysteem v2 (10 dec 2026)
    Gebaseerd op Apple HIG + Material 3 principes: 8pt-grid, typeschaal, 44px tikdoelen, licht + donker volgens systeem,
    gegroepeerde achtergrond met kaarten, één accent, monochrome tabbalk met gevuld actief icoon, safe areas.
    Wordt na de eigen stijl van elke pagina geladen en overschrijft die. */
@@ -203,7 +203,7 @@ const setT=t=>{if(t==='auto'){localStorage.removeItem('fittheme');de.style.color
  tb.innerHTML=TI[t];tb.title='Thema: '+TN[t];tb.setAttribute('aria-label','Thema: '+TN[t]+'. Tik om te wisselen');
  const dk=t==='dark'||(t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);document.querySelectorAll('meta[name=theme-color]').forEach(m=>{m.removeAttribute('media');m.content=dk?'#0b0c0e':'#f2f2f6'})};
 let T=localStorage.getItem('fittheme')||'auto';setT(T);tb.onclick=()=>{T={auto:'light',light:'dark',dark:'auto'}[T];setT(T)};
-const FV='20261211150156',rb=document.getElementById('fit-ref'),pull=document.createElement('div');pull.id='fit-pull';pull.innerHTML=rb.innerHTML;document.body.appendChild(pull);
+const FV='20261212060642',rb=document.getElementById('fit-ref'),pull=document.createElement('div');pull.id='fit-pull';pull.innerHTML=rb.innerHTML;document.body.appendChild(pull);
 const ververs=async()=>{rb.classList.add('spin');pull.classList.add('spin');try{const r=await navigator.serviceWorker?.getRegistration();await r?.update()}catch(e){}
  try{const c=await caches.keys();await Promise.all(c.filter(k=>k!=='fit-log').map(k=>caches.delete(k)))}catch(e){}location.reload()};
 rb.onclick=ververs;
@@ -217,4 +217,13 @@ window.FIT_STATUS=async x=>{try{const H=JSON.parse(localStorage.getItem('fithist
  const s=JSON.parse(localStorage.getItem('fitstatus')||'{}');Object.assign(s,x||{});s.ingevuld=ing;s.bijgewerkt=new Date().toISOString();localStorage.setItem('fitstatus',JSON.stringify(s));
  const c=await caches.open('fit-log');await c.put('status',new Response(JSON.stringify(s)))}catch(err){}};
 FIT_STATUS();
+// meldingen: abonnement automatisch herstellen (na herinstallatie of als het abonnement verlopen is) en wekelijks opnieuw doorgeven
+(async()=>{try{if(!('serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window)||Notification.permission!=='granted')return;
+ const r=await navigator.serviceWorker.ready;let sub=await r.pushManager.getSubscription();const VK='BATxm8eJzFNHOosuPqKiW589XoWoU0eW_mdX9j3VOja3ygK57mTc_AEDpxLVTX0UWdeFR4W_wzJj8p37AjQ7UMw';
+ if(!sub){const p='='.repeat((4-VK.length%4)%4),b=atob((VK+p).replace(/-/g,'+').replace(/_/g,'/'));sub=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:Uint8Array.from(b,c=>c.charCodeAt(0))})}
+ const nu=Date.now(),last=+localStorage.getItem('fitpushT')||0;
+ if(localStorage.getItem('fitpush')===sub.endpoint&&nu-last<7*864e5)return;
+ const pl={v:1,type:'push',sub:sub.toJSON(),ua:navigator.userAgent.slice(0,120),verstuurd:new Date().toISOString(),auto:1},bd=new URLSearchParams();bd.set('entry.960229494',JSON.stringify(pl));
+ await fetch('https://docs.google.com/forms/d/e/1FAIpQLSf5IUe_Y_k7nB95U2T-3P_sJ3Vv0IWPMmpliKsLRFUIr4mWEA/formResponse',{method:'POST',mode:'no-cors',body:bd});
+ localStorage.setItem('fitpush',sub.endpoint);localStorage.setItem('fitpushT',String(nu))}catch(err){}})();
 const sc=()=>bar.classList.toggle('sc',scrollY>48);addEventListener('scroll',sc,{passive:true});sc();})();</script>
