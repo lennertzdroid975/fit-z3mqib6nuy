@@ -3,8 +3,8 @@ name: Meldingen
 # Twee tijden in UTC per melding vanwege zomer/wintertijd; het script kiest de juiste en wacht tot het exacte tijdstip.
 on:
   schedule:
-    - cron: '40 4,5 * * *'
-    - cron: '40 17,18 * * *'
+    - cron: '50 4,5 * * *'
+    - cron: '50 17,18 * * *'
   workflow_dispatch:
     inputs:
       soort: { description: 'ochtend of avond', default: 'ochtend' }
@@ -13,12 +13,12 @@ permissions:
 jobs:
   melding:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with: { node-version: 20 }
-      - run: npm install --no-save web-push@3
+      - run: npm install --no-save --ignore-scripts web-push@3.6.7
       - run: node .github/ochtendmelding.mjs
         env:
           FIT_PUSH: ${{ secrets.FIT_PUSH }}
